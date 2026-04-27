@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FastRetail IA</title>
+</head>
+<body>
+
+<h1>Clasificador de Imágenes</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Subir imagen</button>
+</form>
+
+<hr>
+
+{% if results %}
+<h2>Resultados:</h2>
+<ul>
+    {% for r in results %}
+        <li>{{ r.name }} - {{ r.confidence }}%</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+</body>
+</html>
